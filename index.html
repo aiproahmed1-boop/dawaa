@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6C5CE7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="دواء العيلة">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>دواء العيلة</title>
+<style>
+:root{--bg:#F3F5FB;--card:#fff;--ink:#141A2E;--mute:#6B7390;--line:#E7EAF3;--acc:#6C5CE7;--acc2:#4F8CFF;--ok:#16A34A;--okbg:#E4F7EB;--warn:#D97706;--warnbg:#FEF3DC;--bad:#DC2626;--badbg:#FDECEC;--sh:0 6px 24px rgba(40,50,100,.08);--r:22px}
+@media(prefers-color-scheme:dark){:root{--bg:#0B0E1A;--card:#151A2C;--ink:#F2F4FF;--mute:#98A0BF;--line:#242B45;--ok:#34D399;--okbg:#10301F;--warn:#FBBF24;--warnbg:#38290D;--bad:#F87171;--badbg:#3A1618;--sh:0 6px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"SF Arabic","SF Pro Text","Segoe UI",system-ui,Tahoma,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100dvh;overscroll-behavior-y:none}
+button{font-family:inherit}
+#app{max-width:560px;margin:0 auto;min-height:100dvh;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(112px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:8px 2px 16px}
+.top .sub{margin:0 0 2px;color:var(--mute);font-size:14px;font-weight:600}
+.top h1{margin:0;font-size:32px;line-height:1.15;font-weight:800;letter-spacing:-.3px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:16px}
+.hero{background:linear-gradient(135deg,#6C5CE7,#4F8CFF);color:#fff;border-radius:28px;padding:20px;display:flex;gap:16px;align-items:center;box-shadow:0 14px 34px rgba(88,92,230,.35);margin-bottom:16px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.12);top:-80px;left:-60px;pointer-events:none}
+.hero .ring{width:88px;height:88px;flex:none;position:relative}
+.hero .ring svg{transform:rotate(-90deg);display:block}
+.hero .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:19px}
+.hero h2{margin:0 0 4px;font-size:20px;line-height:1.3}
+.hero p{margin:0;opacity:.88;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 8px;padding:2px 16px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;background:var(--card);color:var(--ink);padding:9px 14px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:var(--sh);display:flex;gap:6px;align-items:center;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg)}
+.tg{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:14px;overflow:hidden}
+.tg-h{display:flex;align-items:center;gap:10px;padding:14px 16px 8px}
+.clock{font-weight:800;font-size:18px}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--line);color:var(--mute)}
+.tag.late{background:var(--warnbg);color:var(--warn)}.tag.ok{background:var(--okbg);color:var(--ok)}.tag.bad{background:var(--badbg);color:var(--bad)}
+.sp{flex:1}
+.mini{border:0;background:var(--ok);color:#fff;font-weight:800;font-size:13px;padding:8px 12px;border-radius:12px;cursor:pointer}
+.dose{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}
+.tg-h+.dose{border-top:0}
+.av{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none}
+.dm{flex:1;min-width:0}.dm b{display:block;font-size:16px;line-height:1.3}.dm span{color:var(--mute);font-size:13px;line-height:1.4;display:block}
+.acts{display:flex;gap:6px;align-items:center;flex:none}
+.take{border:0;background:var(--ok);color:#fff;font-weight:800;font-size:14px;padding:10px 14px;border-radius:14px;cursor:pointer;display:flex;align-items:center;gap:5px}
+.take.soft{background:var(--okbg);color:var(--ok)}
+.ib{width:38px;height:38px;border-radius:12px;border:0;background:var(--line);color:var(--mute);display:grid;place-items:center;cursor:pointer;flex:none}
+.st{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;padding:6px 10px;border-radius:99px}
+.st.taken{background:var(--okbg);color:var(--ok)}.st.skipped{background:var(--line);color:var(--mute)}.st.missed{background:var(--badbg);color:var(--bad)}
+.dose.taken .dm b,.dose.skipped .dm b{opacity:.55}
+.dose.taken .dm b{text-decoration:line-through}
+.banner{display:flex;gap:12px;align-items:center;background:var(--warnbg);color:var(--warn);border-radius:18px;padding:12px 14px;margin-bottom:10px;font-size:14px;font-weight:700;width:100%;border:0;text-align:start;cursor:pointer}
+.banner.info{background:var(--card);color:var(--ink);box-shadow:var(--sh);font-weight:600}
+.banner small{display:block;font-weight:600;opacity:.85;margin-top:2px}
+.sec{display:flex;align-items:center;gap:10px;margin:22px 4px 10px;font-size:17px;font-weight:800}
+.empty{text-align:center;padding:36px 20px;color:var(--mute)}
+.empty .big{font-size:56px;margin-bottom:8px}
+.empty h2{color:var(--ink);margin:0 0 6px}
+.btn{border:0;background:linear-gradient(135deg,#6C5CE7,#4F8CFF);color:#fff;font-weight:800;font-size:16px;padding:14px 20px;border-radius:16px;cursor:pointer;width:100%;box-shadow:0 8px 20px rgba(88,92,230,.3)}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}
+.btn.danger{background:var(--badbg);color:var(--bad);box-shadow:none}
+.btn.ok{background:var(--ok);box-shadow:none}
+.btn.sm{width:auto;font-size:14px;padding:10px 16px}
+.row{display:flex;gap:10px;margin-top:16px}.row .btn{flex:1}
+.stack{display:flex;flex-direction:column;gap:10px}
+.fab{position:fixed;inset-inline-end:18px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:15;border:0;background:linear-gradient(135deg,#6C5CE7,#4F8CFF);color:#fff;font-weight:800;font-size:16px;padding:14px 20px;border-radius:99px;box-shadow:0 12px 28px rgba(88,92,230,.45);cursor:pointer}
+.tabs{position:fixed;inset-inline:0;bottom:0;z-index:20;padding:6px 14px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:1px solid var(--line)}
+.tabs>div{display:flex;max-width:560px;margin:0 auto}
+.tab{flex:1;border:0;background:none;color:var(--mute);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;position:relative;cursor:pointer}
+.tab svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--acc)}
+.dot{position:absolute;top:3px;inset-inline-start:calc(50% + 6px);width:10px;height:10px;border-radius:50%;background:var(--bad);border:2px solid var(--bg)}
+.strip{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 8px;padding:4px 16px 12px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.day{flex:none;width:54px;border:0;background:var(--card);border-radius:18px;padding:9px 0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);box-shadow:var(--sh);cursor:pointer}
+.day small{font-size:11px;color:var(--mute);font-weight:700}.day b{font-size:17px}
+.day i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.day.good i{background:var(--ok)}.day.bad i{background:var(--bad)}.day.warn i{background:#F59E0B}.day.pending i{background:var(--acc2)}
+.day.sel{background:var(--ink);color:var(--bg)}.day.sel small{color:inherit;opacity:.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border-radius:18px;padding:14px 8px;text-align:center;box-shadow:var(--sh)}
+.stat b{display:block;font-size:24px;font-weight:800}.stat span{font-size:12px;color:var(--mute);font-weight:700}
+.stat.good b{color:var(--ok)}.stat.bad b{color:var(--bad)}
+.people{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
+.people::-webkit-scrollbar{display:none}
+.pcard{flex:none;width:92px;border:0;background:var(--card);border-radius:20px;padding:14px 6px;text-align:center;box-shadow:var(--sh);color:var(--ink);cursor:pointer}
+.pcard .av{margin:0 auto 8px;width:50px;height:50px;font-size:26px;border-radius:17px}
+.pcard b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard.add{border:2px dashed var(--line);background:none;box-shadow:none;color:var(--mute)}
+.pcard.add .av{background:var(--line);color:var(--mute)}
+.med{display:flex;gap:12px;align-items:center;padding:14px;background:var(--card);border-radius:20px;box-shadow:var(--sh);margin-bottom:10px;cursor:pointer;border:0;width:100%;text-align:start;color:var(--ink)}
+.med .dm b{font-size:16px}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;margin-inline-end:4px;margin-top:4px}
+.badge.warn{background:var(--warnbg);color:var(--warn)}.badge.bad{background:var(--badbg);color:var(--bad)}.badge.ok{background:var(--okbg);color:var(--ok)}.badge.n{background:var(--line);color:var(--mute)}
+.list{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:6px;overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+.li:first-child{border-top:0}.li .t{flex:1;font-weight:700}.li .t small{display:block;color:var(--mute);font-weight:600;margin-top:2px}
+.li select{font:inherit;font-weight:700;border:0;background:var(--line);color:var(--ink);padding:8px 10px;border-radius:10px}
+.cap{color:var(--mute);font-size:13px;margin:6px 8px 18px;line-height:1.7}
+.sw{position:relative;width:51px;height:31px;flex:none}.sw input{opacity:0;position:absolute;inset:0;margin:0;z-index:1;cursor:pointer}
+.sw i{position:absolute;inset:0;background:var(--line);border-radius:99px;transition:.2s}
+.sw i:after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:.2s}
+.sw input:checked+i{background:var(--ok)}.sw input:checked+i:after{inset-inline-start:22px}
+.overlay{position:fixed;inset:0;background:rgba(10,14,30,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s;z-index:50}
+.overlay.in{opacity:1}.overlay.alert{z-index:60}
+.sheet{width:100%;max-width:560px;background:var(--bg);border-radius:28px 28px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));max-height:92dvh;overflow:auto;transform:translateY(30px);transition:transform .25s}
+.overlay.in .sheet{transform:none}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 12px}
+.sheet h2{margin:4px 0 6px;font-size:22px}
+.fld{display:block;margin:14px 0;font-weight:700;font-size:14px;color:var(--mute)}
+.fld input,.fld select{display:block;width:100%;margin-top:6px;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;font-weight:600;min-height:48px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pk{width:46px;height:46px;border-radius:14px;border:2px solid transparent;background:var(--card);font-size:24px;cursor:pointer;display:grid;place-items:center}
+.pk.col{border-radius:50%;width:38px;height:38px}
+.pk.sel{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.seg{display:flex;background:var(--line);padding:4px;border-radius:14px;margin:12px 0}
+.seg button{flex:1;border:0;background:none;padding:10px;border-radius:11px;font-weight:800;font-size:15px;color:var(--mute);cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.sheet[data-ty=reg] .prnonly{display:none}.sheet[data-ty=prn] .regonly{display:none}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.presets button,.dchips button{border:0;background:var(--card);color:var(--ink);font-weight:700;font-size:13px;padding:8px 12px;border-radius:99px;cursor:pointer;border:1.5px solid var(--line)}
+.dchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.dchips button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.trow{display:flex;gap:8px;align-items:center;margin-top:8px}
+.trow input{flex:1;margin:0!important}
+.bell{font-size:44px;text-align:center;animation:ring 1.2s ease-in-out infinite;transform-origin:50% 10%}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-12deg)}30%{transform:rotate(9deg)}40%{transform:rotate(-6deg)}}
+.alertbox{background:var(--card);border-radius:var(--r);overflow:hidden;margin:12px 0;box-shadow:var(--sh)}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;transition:.25s;z-index:90;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.ringbtn{display:flex;gap:8px}
+html[dir=ltr] .strip{flex-direction:row-reverse}
+</style>
+</head>
+<body>
+<div id="app"><main id="view"></main></div>
+<nav class="tabs"><div>
+  <button class="tab on" data-act="tab" data-tab="today"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span class="tl" data-ar="النهاردة" data-en="Today"></span><span class="dot" id="dot" hidden></span></button>
+  <button class="tab" data-act="tab" data-tab="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg><span class="tl" data-ar="السجل" data-en="History"></span></button>
+  <button class="tab" data-act="tab" data-tab="meds"><svg viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/></svg><span class="tl" data-ar="الأدوية" data-en="Meds"></span></button>
+  <button class="tab" data-act="tab" data-tab="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg><span class="tl" data-ar="الإعدادات" data-en="Settings"></span></button>
+</div></nav>
+<input type="file" id="imp" accept="application/json,.json" hidden>
+
+<script>
+(()=>{
+'use strict';
+/* ---------- storage ---------- */
+const KEY='dawaa-eela-v1';
+let mem=null;
+const store={get(){try{return localStorage.getItem(KEY)}catch(e){return mem}},set(v){try{localStorage.setItem(KEY,v)}catch(e){mem=v}}};
+const blank=()=>({profiles:[],meds:[],logs:{},prn:[],snooze:{},fired:{},settings:{lang:'ar',snooze:10,sound:true,vibrate:true,nag:true,tipOff:false,notifOff:false}});
+let S;
+try{S=Object.assign(blank(),JSON.parse(store.get()||'null')||{})}catch(e){S=blank()}
+S.settings=Object.assign(blank().settings,S.settings||{});
+const save=()=>store.set(JSON.stringify(S));
+const LG=()=>S.settings.lang==='en'?'en':'ar';
+const tr=(a,e)=>LG()==='en'?e:a;
+const loc=()=>LG()==='en'?'en-US':'ar-EG';
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseYmd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addDays=(s,n)=>{const d=parseYmd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const hmOf=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+const fmtTime=t=>{const[h,m]=t.split(':').map(Number);return new Date(2000,0,1,h,m).toLocaleTimeString(loc(),{hour:'numeric',minute:'2-digit',hour12:true})};
+const fmtNum=n=>Number(n).toLocaleString(loc());
+const fmtDateLong=d=>d.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'});
+const fmtDateShort=s=>parseYmd(s).toLocaleDateString(loc(),{day:'numeric',month:'short'});
+const toEn=s=>String(s==null?'':s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫،,]/g,'.').trim();
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);
+const tint=c=>c+'26';
+const COLORS=['#6C5CE7','#EC4899','#10B981','#F59E0B','#3B82F6','#EF4444','#14B8A6','#8B5CF6'];
+const EMOJIS=['🧑','👨','👩','👴','👵','👦','👧','👶','🧒','🙂','🐻','🦁'];
+const dayNames=()=>LG()==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const BYDAY=['SU','MO','TU','WE','TH','FR','SA'];
+const sv=(p,w=18,sw=2.4)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ic={check:sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),x:sv('<path d="M6 6l12 12M18 6L6 18"/>',17),snz:sv('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M5 4l3 -2M19 4l-3 -2"/>',19,2.1),undo:sv('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>',17,2.1),plus:sv('<path d="M12 5v14M5 12h14"/>',18,2.6)};
+const pickEmoji=p=>p.emoji||'🙂';
+
+/* ---------- data logic ---------- */
+const UI={tab:'today',f:'all',hday:ymd(new Date())};
+const flt=o=>UI.f==='all'||o.p.id===UI.f;
+const isActive=(m,d)=>!(d<m.start||(m.end&&d>m.end));
+function dosesFor(date){
+  const dow=parseYmd(date).getDay(),out=[];
+  for(const m of S.meds){
+    if(m.prn||!isActive(m,date))continue;
+    if(m.days&&m.days.length&&!m.days.includes(dow))continue;
+    const p=S.profiles.find(x=>x.id===m.pid);if(!p)continue;
+    for(const t of m.times)out.push({key:`${m.id}|${date}|${t}`,m,p,t,date,rec:S.logs[`${m.id}|${date}|${t}`]});
+  }
+  out.sort((a,b)=>a.t.localeCompare(b.t)||a.p.name.localeCompare(b.p.name,'ar'));
+  return out;
+}
+const findDose=key=>dosesFor(key.split('|')[1]).find(o=>o.key===key);
+function lateMin(o){const n=new Date(),[h,m]=o.t.split(':').map(Number);return Math.floor((n-new Date(n.getFullYear(),n.getMonth(),n.getDate(),h,m))/60000)}
+function status(o){
+  if(o.rec)return o.rec.s;
+  const now=new Date(),today=ymd(now);
+  if(o.date<today)return 'missed';
+  if(o.date>today)return 'upcoming';
+  const sn=S.snooze[o.key];if(sn&&sn>Date.now())return 'snoozed';
+  return o.t<=hmOf(now)?'due':'upcoming';
+}
+const fmtLate=min=>min<5?tr('دلوقتي','Now'):min<60?tr(`متأخرة ${fmtNum(min)} د`,`${fmtNum(min)} min late`):tr(`متأخرة ${fmtNum(Math.floor(min/60))} س`,`${fmtNum(Math.floor(min/60))} h late`);
+function adj(mid,delta){const m=S.meds.find(x=>x.id===mid);if(m&&m.stock!=null)m.stock=Math.max(0,m.stock+delta)}
+function setRec(key,s){
+  const mid=key.split('|')[0],prev=S.logs[key];
+  if(s==='taken'&&!(prev&&prev.s==='taken'))adj(mid,-1);
+  if(prev&&prev.s==='taken'&&s!=='taken')adj(mid,1);
+  S.logs[key]={s,at:Date.now()};delete S.snooze[key];
+}
+function clearRec(key){const prev=S.logs[key];if(prev&&prev.s==='taken')adj(key.split('|')[0],1);delete S.logs[key];delete S.snooze[key]}
+const lastPrn=mid=>S.prn.filter(x=>x.mid===mid).sort((a,b)=>b.at-a.at)[0];
+const lowStock=m=>!m.prn&&m.stock!=null&&m.stock<=m.times.length*3;
+
+/* ---------- toast / sheets ---------- */
+let toastT;
+function toast(msg){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t)}t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
+let sheetEl=null,alertEl=null;
+function mk(cls,html,lock){
+  const w=document.createElement('div');w.className='overlay '+cls;
+  w.innerHTML=`<div class="sheet" role="dialog"><div class="grab"></div>${html}</div>`;
+  document.body.appendChild(w);requestAnimationFrame(()=>w.classList.add('in'));
+  if(!lock)w.addEventListener('click',e=>{if(e.target===w)w===alertEl?closeAlert():closeSheet()});
+  return w;
+}
+function openSheet(html){closeSheet(true);sheetEl=mk('',html);return sheetEl}
+function closeSheet(now){if(!sheetEl)return;const w=sheetEl;sheetEl=null;w.classList.remove('in');setTimeout(()=>w.remove(),now?0:200)}
+
+let askEl=null,askCb=null;
+function closeAsk(){if(!askEl)return;const w=askEl;askEl=null;w.classList.remove('in');setTimeout(()=>w.remove(),200)}
+function ask(msg,label,cb,danger=true){
+  closeAsk();askCb=cb;
+  askEl=mk('alert',`<h2 style="white-space:pre-line;text-align:center;font-size:19px;line-height:1.6">${esc(msg)}</h2><div class="row"><button class="btn ${danger?'danger':'ok'}" data-act="askOk">${esc(label)}</button><button class="btn ghost" data-act="askNo">${tr('إلغاء','Cancel')}</button></div>`,true);
+  askEl.style.zIndex=70;
+}
+
+/* ---------- views ---------- */
+function chipsHTML(){
+  return `<div class="chips"><button class="chip ${UI.f==='all'?'on':''}" data-act="filter" data-id="all">👨‍👩‍👧 ${tr('الكل','All')}</button>`+
+    S.profiles.map(p=>`<button class="chip ${UI.f===p.id?'on':''}" data-act="filter" data-id="${p.id}">${pickEmoji(p)} ${esc(p.name)}</button>`).join('')+`</div>`;
+}
+function doseRow(o){
+  const st=status(o),m=o.m,p=o.p,today=ymd(new Date());
+  let sub=esc(p.name)+(m.dose?' • '+esc(m.dose):'')+(m.note?' • '+esc(m.note):'');
+  let right='';
+  if(st==='taken')right=`<span class="st taken">${ic.check} ${fmtTime(hmOf(new Date(o.rec.at)))}</span><button class="ib" data-act="undo" data-key="${o.key}" title="${tr('تراجع','Undo')}" aria-label="${tr('تراجع','Undo')}">${ic.undo}</button>`;
+  else if(st==='skipped')right=`<span class="st skipped">${tr('تخطّيت','Skipped')}</span><button class="ib" data-act="undo" data-key="${o.key}" title="${tr('تراجع','Undo')}" aria-label="${tr('تراجع','Undo')}">${ic.undo}</button>`;
+  else if(st==='missed')right=`<span class="st missed">${tr('فاتت','Missed')}</span><button class="take" data-act="take" data-key="${o.key}">${ic.check} ${tr('اتاخدت','Taken')}</button><button class="ib" data-act="skip" data-key="${o.key}" aria-label="${tr('تخطّي','Skip')}">${ic.x}</button>`;
+  else if(st==='due')right=`<button class="take" data-act="take" data-key="${o.key}">${ic.check} ${tr('أخدته','Take')}</button><button class="ib" data-act="snooze" data-key="${o.key}" title="${tr('أجّل','Snooze')} ${S.settings.snooze} ${tr('دقايق','min')}" aria-label="${tr('أجّل','Snooze')}">${ic.snz}</button><button class="ib" data-act="skip" data-key="${o.key}" aria-label="${tr('تخطّي','Skip')}">${ic.x}</button>`;
+  else if(st==='snoozed'){sub+=` • ${tr('مؤجّلة لحد','Snoozed until')} ${fmtTime(hmOf(new Date(S.snooze[o.key])))}`;right=`<button class="take" data-act="take" data-key="${o.key}">${ic.check} ${tr('أخدته','Take')}</button><button class="ib" data-act="skip" data-key="${o.key}" aria-label="${tr('تخطّي','Skip')}">${ic.x}</button>`}
+  else if(o.date===today)right=`<button class="take soft" data-act="take" data-key="${o.key}">${ic.check} ${tr('أخدته','Take')}</button><button class="ib" data-act="skip" data-key="${o.key}" aria-label="${tr('تخطّي','Skip')}">${ic.x}</button>`;
+  return `<div class="dose ${st}"><div class="av" style="background:${tint(p.color)}">${pickEmoji(p)}</div><div class="dm"><b>${esc(m.name)}</b><span>${sub}</span></div><div class="acts">${right}</div></div>`;
+}
+function groupsHTML(list){
+  const today=ymd(new Date()),g={};
+  list.forEach(o=>(g[o.t]=g[o.t]||[]).push(o));
+  return Object.keys(g).sort().map(t=>{
+    const items=g[t],pend=items.filter(o=>!o.rec&&o.date<=today),sts=items.map(status);
+    let tag='';
+    if(items.every(o=>o.rec))tag=`<span class="tag ok">${tr('تمت','Done')}</span>`;
+    else if(sts.includes('missed'))tag=`<span class="tag bad">${tr('فاتت','Missed')}</span>`;
+    else if(sts.includes('due')){const mx=Math.max(...items.filter((o,i)=>sts[i]==='due').map(lateMin));tag=`<span class="tag late">${fmtLate(mx)}</span>`}
+    const all=pend.length>1?`<button class="mini" data-act="takeAll" data-keys="${pend.map(o=>o.key).join(',')}">${ic.check} ${tr('أخدتهم كلهم','Take all')}</button>`:'';
+    return `<section class="tg"><div class="tg-h"><span class="clock">${fmtTime(t)}</span>${tag}<span class="sp"></span>${all}</div>${items.map(doseRow).join('')}</section>`;
+  }).join('');
+}
+function emptyHTML(){
+  return `<div class="card empty"><div class="big">💊</div><h2>${tr('ابدأ من هنا','Start here')}</h2><p>${tr('ضيف أول شخص (انت أو أحد الأولاد) وبعدها ضيف أدويته، والتطبيق يفكّرك في كل ميعاد.','Add the first person (you or one of the kids), then add their medications, and the app will remind you at every dose.')}</p><div class="stack" style="margin-top:18px"><button class="btn" data-act="addProfile">${tr('+ إضافة شخص','+ Add person')}</button><button class="btn ghost" data-act="demo">${tr('جرّب ببيانات تجريبية','Try with sample data')}</button></div></div>`;
+}
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
+const isStandalone=()=>navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+
+function viewToday(){
+  const now=new Date(),today=ymd(now),h=now.getHours();
+  const greet=LG()==='en'?(h<5?'Up late? 🌙':h<12?'Good morning ☀️':h<18?'Good afternoon 🌤️':'Good evening 🌙'):(h<5?'سهرانين؟ 🌙':h<12?'صباح الخير ☀️':h<18?'نهارك سعيد 🌤️':'مساء الخير 🌙');
+  let html=`<header class="top"><div><p class="sub">${fmtDateLong(now)}</p><h1>${greet}</h1></div></header>`;
+  if(!S.profiles.length)return html+emptyHTML();
+  html+=chipsHTML();
+  const all=dosesFor(today).filter(flt),total=all.length,done=all.filter(o=>o.rec).length,taken=all.filter(o=>o.rec&&o.rec.s==='taken').length;
+  const next=all.find(o=>!o.rec);
+  let msg,sub;
+  if(!total){msg=tr('مفيش جرعات النهاردة','No doses today');sub=tr('استمتع بيومك 🌿','Enjoy your day 🌿')}
+  else if(!next){msg=tr('خلصت كل جرعات النهاردة 🎉','All of today\'s doses are done 🎉');sub=`${fmtNum(taken)} ${tr('اتاخدت','taken')}`+(done-taken?` • ${fmtNum(done-taken)} ${tr('متخطّاة','skipped')}`:'')}
+  else{const st=status(next);msg=st==='due'?tr('في دوا مستنّي دلوقتي ⏰','A dose is waiting ⏰'):tr('الجرعة الجاية ','Next dose ')+fmtTime(next.t);sub=(UI.f==='all'?esc(next.p.name)+' — ':'')+esc(next.m.name)}
+  const C=2*Math.PI*36,off=total?C*(1-done/total):C;
+  html+=`<div class="hero"><div class="ring"><svg width="88" height="88" viewBox="0 0 88 88"><circle cx="44" cy="44" r="36" stroke="rgba(255,255,255,.25)" stroke-width="9" fill="none"/><circle cx="44" cy="44" r="36" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${total?fmtNum(done)+'/'+fmtNum(total):'—'}</b></div><div><h2>${msg}</h2><p>${sub}</p></div></div>`;
+  // banners
+  if(!S.settings.tipOff&&isIOS()&&!isStandalone())html+=`<button class="banner info" data-act="dismissTip"><span style="font-size:24px">📲</span><span>${tr('ثبّت التطبيق على الآيفون','Install the app on your iPhone')}<small>${tr('من زر المشاركة في Safari ← «إضافة إلى الشاشة الرئيسية». اضغط هنا للإخفاء.','Tap Share in Safari → “Add to Home Screen”. Tap here to hide.')}</small></span></button>`;
+  if(!S.settings.notifOff&&'Notification' in window&&Notification.permission==='default')html+=`<button class="banner" data-act="notif"><span style="font-size:24px">🔔</span><span>${tr('فعّل التنبيهات','Enable notifications')}<small>${tr('عشان توصلك إشعارات المواعيد','So you get reminders at dose times')}</small></span></button>`;
+  S.meds.filter(m=>lowStock(m)&&isActive(m,today)&&(UI.f==='all'||m.pid===UI.f)).forEach(m=>{const p=S.profiles.find(x=>x.id===m.pid);if(!p)return;
+    html+=`<button class="banner" data-act="editMed" data-id="${m.id}"><span style="font-size:24px">⚠️</span><span>${esc(m.name)} (${esc(p.name)}) — ${tr('فاضل','Only')} ${fmtNum(m.stock)} ${tr('جرعة','doses left')}<small>${tr(`يكفي حوالي ${fmtNum(Math.floor(m.stock/m.times.length))} يوم، جدّد الدوا واضغط لتحديث الكمية`,`Enough for about ${fmtNum(Math.floor(m.stock/m.times.length))} day(s). Refill and tap to update the count`)}</small></span></button>`});
+  if(!S.meds.length)return html+`<div class="card empty"><div class="big">🩺</div><h2>${tr('مفيش أدوية لسه','No medications yet')}</h2><p>${tr('ضيف أول دواء وهيظهر هنا بمواعيده.','Add your first medication and it will show up here with its times.')}</p><button class="btn" style="margin-top:14px" data-act="addMed">${tr('+ إضافة دواء','+ Add medication')}</button></div>`;
+  html+=total?groupsHTML(all):'';
+  // PRN
+  const prn=S.meds.filter(m=>m.prn&&(UI.f==='all'||m.pid===UI.f)&&S.profiles.find(p=>p.id===m.pid));
+  if(prn.length){
+    html+=`<div class="sec">🧴 ${tr('عند اللزوم','As needed')}</div><div class="tg">`;
+    html+=prn.map(m=>{const p=S.profiles.find(x=>x.id===m.pid),last=lastPrn(m.id);let info=tr('لسه ما اتاخدش','Not taken yet'),warn=false;
+      if(last){info=tr('آخر جرعة ','Last dose ')+fmtTime(hmOf(new Date(last.at)))+(ymd(new Date(last.at))!==today?' ('+fmtDateShort(ymd(new Date(last.at)))+')':'');
+        if(m.minHours){const nx=last.at+m.minHours*3600000;if(Date.now()<nx){info+=` • ${tr('ينفع تاني بعد','OK again after')} ${fmtTime(hmOf(new Date(nx)))}`;warn=true}}}
+      return `<div class="dose"><div class="av" style="background:${tint(p.color)}">${pickEmoji(p)}</div><div class="dm"><b>${esc(m.name)}</b><span>${esc(p.name)}${m.dose?' • '+esc(m.dose):''}</span><span style="${warn?'color:var(--warn);font-weight:700':''}">${info}</span></div><div class="acts"><button class="take ${warn?'soft':''}" data-act="prn" data-id="${m.id}">${ic.plus} ${tr('سجّل جرعة','Log dose')}</button>${last&&ymd(new Date(last.at))===today?`<button class="ib" data-act="undoPrn" data-id="${m.id}" aria-label="${tr('تراجع','Undo')}">${ic.undo}</button>`:''}</div></div>`}).join('');
+    html+=`</div>`;
+  }
+  return html;
+}
+
+function dayStatus(date){
+  const list=dosesFor(date).filter(flt);if(!list.length)return 'none';
+  const s=list.map(status);
+  if(s.includes('missed'))return 'bad';
+  if(s.every(x=>x==='taken'))return 'good';
+  if(s.some(x=>x==='due'||x==='upcoming'||x==='snoozed'))return 'pending';
+  return 'warn';
+}
+function adherence(days){
+  const today=ymd(new Date());let t=0,tot=0,miss=0;
+  for(let i=0;i<days;i++){dosesFor(addDays(today,-i)).filter(flt).forEach(o=>{const s=status(o);if(s==='taken'){t++;tot++}else if(s==='missed'){miss++;tot++}else if(s==='skipped'){tot++}})}
+  return {pct:tot?Math.round(t/tot*100):null,miss};
+}
+function viewHistory(){
+  const today=ymd(new Date());
+  if(UI.hday>today)UI.hday=today;
+  let html=`<header class="top"><div><p class="sub">${tr('راجع الأيام اللي فاتت','Review past days')}</p><h1>${tr('السجل','History')}</h1></div></header>`;
+  if(!S.profiles.length||!S.meds.length)return html+`<div class="card empty"><div class="big">🗓️</div><h2>${tr('لسه مفيش سجل','No history yet')}</h2><p>${tr('أول ما تضيف أدوية وتبدأ تسجّل الجرعات هتشوفها هنا.','Once you add medications and start logging doses, they will appear here.')}</p></div>`;
+  html+=chipsHTML();
+  let strip='';
+  for(let i=0;i<30;i++){const d=addDays(today,-i),dt=parseYmd(d);
+    strip+=`<button class="day ${dayStatus(d)} ${d===UI.hday?'sel':''}" data-act="hday" data-date="${d}"><small>${i===0?tr('اليوم','Today'):dt.toLocaleDateString(loc(),{weekday:'short'})}</small><b>${fmtNum(dt.getDate())}</b><i></i></button>`}
+  html+=`<div class="strip">${strip}</div>`;
+  const a7=adherence(7),a30=adherence(30);
+  html+=`<div class="stats"><div class="stat good"><b>${a7.pct==null?'—':fmtNum(a7.pct)+tr('٪','%')}</b><span>${tr('التزام ٧ أيام','7-day adherence')}</span></div><div class="stat"><b>${a30.pct==null?'—':fmtNum(a30.pct)+tr('٪','%')}</b><span>${tr('التزام ٣٠ يوم','30-day adherence')}</span></div><div class="stat ${a7.miss?'bad':''}"><b>${fmtNum(a7.miss)}</b><span>${tr('فاتت (٧ أيام)','Missed (7 days)')}</span></div></div>`;
+  const missDays=[];for(let i=0;i<7;i++){const d=addDays(today,-i);if(dayStatus(d)==='bad')missDays.push(d)}
+  if(missDays.length)html+=`<div class="banner" style="cursor:default"><span style="font-size:22px">🔎</span><span>${tr('أيام فيها جرعات فاتت','Days with missed doses')}<small style="margin-top:6px">${missDays.map(d=>`<button class="mini" style="background:var(--bad);margin-inline-end:6px;margin-top:4px" data-act="hday" data-date="${d}">${fmtDateShort(d)}</button>`).join('')}</small></span></div>`;
+  const list=dosesFor(UI.hday).filter(flt);
+  html+=`<div class="sec">${UI.hday===today?tr('النهاردة','Today'):parseYmd(UI.hday).toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'})}</div>`;
+  html+=list.length?groupsHTML(list):`<div class="card empty" style="padding:22px"><p style="margin:0">${tr('مفيش جرعات منتظمة في اليوم ده.','No scheduled doses on this day.')}</p></div>`;
+  const pr=S.prn.filter(x=>ymd(new Date(x.at))===UI.hday).filter(x=>{const m=S.meds.find(y=>y.id===x.mid);return m&&(UI.f==='all'||m.pid===UI.f)}).sort((a,b)=>a.at-b.at);
+  if(pr.length)html+=`<div class="sec">🧴 ${tr('عند اللزوم','As needed')}</div><div class="tg">`+pr.map(x=>{const m=S.meds.find(y=>y.id===x.mid),p=S.profiles.find(y=>y.id===m.pid);if(!p)return '';return `<div class="dose"><div class="av" style="background:${tint(p.color)}">${pickEmoji(p)}</div><div class="dm"><b>${esc(m.name)}</b><span>${esc(p.name)}${m.dose?' • '+esc(m.dose):''}</span></div><span class="st taken">${ic.check} ${fmtTime(hmOf(new Date(x.at)))}</span></div>`}).join('')+`</div>`;
+  return html;
+}
+
+function medCard(m){
+  const p=S.profiles.find(x=>x.id===m.pid),today=ymd(new Date());
+  let when=m.prn?tr('عند اللزوم','As needed')+(m.minHours?tr(` • فاصل ${fmtNum(m.minHours)} س على الأقل`,` • at least ${fmtNum(m.minHours)} h apart`):''):m.times.map(fmtTime).join(' • ');
+  if(!m.prn&&m.days&&m.days.length&&m.days.length<7)when+=' • '+m.days.map(d=>dayNames()[d]).join(tr('، ',', '));
+  let b='';
+  if(m.end&&m.end<today)b+=`<span class="badge n">${tr('انتهى العلاج','Course ended')}</span>`;
+  else{if(m.start>today)b+=`<span class="badge n">${tr('يبدأ','Starts')} ${fmtDateShort(m.start)}</span>`;if(m.end)b+=`<span class="badge ok">${tr('لحد','Until')} ${fmtDateShort(m.end)}</span>`}
+  if(m.stock!=null)b+=`<span class="badge ${lowStock(m)||(m.prn&&m.stock<=1)?'warn':'n'}">${tr('متبقي','Left:')} ${fmtNum(m.stock)} ${tr('جرعة','doses')}</span>`;
+  return `<button class="med" data-act="editMed" data-id="${m.id}"><div class="av" style="background:${tint(p.color)}">💊</div><div class="dm"><b>${esc(m.name)}${m.dose?' — '+esc(m.dose):''}</b><span>${when}</span>${b?`<div>${b}</div>`:''}</div></button>`;
+}
+function viewMeds(){
+  let html=`<header class="top"><div><p class="sub">${fmtNum(S.profiles.length)} ${tr('أشخاص','people')} • ${fmtNum(S.meds.length)} ${tr('دواء','medications')}</p><h1>${tr('الأدوية','Medications')}</h1></div></header>`;
+  html+=`<div class="people">`+S.profiles.map(p=>`<button class="pcard" data-act="editProfile" data-id="${p.id}"><div class="av" style="background:${tint(p.color)}">${pickEmoji(p)}</div><b>${esc(p.name)}</b></button>`).join('')+`<button class="pcard add" data-act="addProfile"><div class="av">${ic.plus}</div><b>${tr('شخص جديد','New person')}</b></button></div>`;
+  if(!S.profiles.length)return html+emptyHTML();
+  S.profiles.forEach(p=>{
+    const ms=S.meds.filter(m=>m.pid===p.id);
+    html+=`<div class="sec"><span>${pickEmoji(p)}</span> ${esc(p.name)}</div>`;
+    html+=ms.length?ms.map(medCard).join(''):`<div class="card" style="color:var(--mute);text-align:center;font-size:14px">${tr('مفيش أدوية لـ '+esc(p.name)+' لسه','No medications for '+esc(p.name)+' yet')}</div>`;
+  });
+  return html+`<button class="fab" data-act="addMed">${ic.plus} ${tr('دواء جديد','New medication')}</button>`;
+}
+
+function notifLabel(){
+  if(!('Notification' in window))return isIOS()&&!isStandalone()?tr('ثبّت التطبيق على الشاشة الرئيسية الأول','Add the app to your Home Screen first'):tr('مش مدعومة في المتصفح ده','Not supported in this browser');
+  return {granted:tr('مفعّلة ✓','Enabled ✓'),denied:tr('مرفوضة — فعّلها من إعدادات الآيفون','Denied — enable it in iPhone Settings'),default:tr('غير مفعّلة','Not enabled')}[Notification.permission];
+}
+const sw=(k)=>`<label class="sw"><input type="checkbox" data-set="${k}" ${S.settings[k]?'checked':''}><i></i></label>`;
+function viewSettings(){
+  const canAsk='Notification' in window&&Notification.permission==='default';
+  return `<header class="top"><div><p class="sub">${tr('تحكّم في التنبيهات والبيانات','Notifications and data')}</p><h1>${tr('الإعدادات','Settings')}</h1></div></header>
+  <div class="list">
+    <div class="li"><div class="t">اللغة / Language</div><select data-set="lang"><option value="ar" ${LG()==='ar'?'selected':''}>العربية</option><option value="en" ${LG()==='en'?'selected':''}>English</option></select></div>
+    <div class="li"><div class="t">${tr('التنبيهات','Notifications')}<small>${notifLabel()}</small></div>${canAsk?`<button class="btn sm" data-act="notif">${tr('تفعيل','Enable')}</button>`:''}</div>
+    <div class="li"><div class="t">${tr('تجربة إشعار','Test notification')}<small>${tr('هيوصلك بعد ٥ ثواني — اقفل الشاشة وشوف','Arrives in 5 seconds — lock the screen to check')}</small></div><button class="btn sm ghost" data-act="testNotify">${tr('جرّب','Test')}</button></div>
+    <div class="li"><div class="t">${tr('مدة التأجيل','Snooze time')}</div><select data-set="snooze">${[5,10,15,30].map(n=>`<option value="${n}" ${S.settings.snooze===n?'selected':''}>${fmtNum(n)} ${tr('دقيقة','min')}</option>`).join('')}</select></div>
+    <div class="li"><div class="t">${tr('تكرار التنبيه','Repeat reminders')}<small>${tr('يفكّرك كل ١٥ دقيقة (٤ مرات) لحد ما تسجّل','Reminds you every 15 min (4 times) until you log it')}</small></div>${sw('nag')}</div>
+    <div class="li"><div class="t">${tr('صوت التنبيه','Alert sound')}</div>${sw('sound')}</div>
+    <div class="li"><div class="t">${tr('اهتزاز','Vibration')}</div>${sw('vibrate')}</div>
+  </div>
+  <p class="cap">${tr('⚠️ على الآيفون، التنبيهات بتشتغل بشكل أفضل لما التطبيق يكون مفتوح أو اتفتح قريب. لو عايز تنبيهات مضمونة حتى والتطبيق مقفول، استخدم «التصدير للتقويم» تحت.','⚠️ On iPhone, reminders work best while the app is open or was opened recently. For guaranteed alerts even when the app is closed, use “Export to Calendar” below.')}</p>
+  <div class="sec">${tr('📅 تنبيهات مضمونة عبر التقويم','📅 Guaranteed alerts via Calendar')}</div>
+  <div class="card"><label class="fld" style="margin-top:0">${tr('لمين؟','For whom?')}<select id="icsp"><option value="all">${tr('كل الأشخاص','Everyone')}</option>${S.profiles.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label><button class="btn" data-act="ics">${tr('تصدير مواعيد الأدوية للتقويم','Export medication times to Calendar')}</button><p class="cap" style="margin:10px 0 0">${tr('هيتفتح ملف .ics — اختار «إضافة الكل» في تقويم الآيفون. كل جرعة هتنبّه في ميعادها حتى لو التطبيق مقفول. لو غيّرت الأدوية بعدين صدّر من جديد (وامسح القديم من التقويم).','An .ics file will open — choose “Add All” in iPhone Calendar. Each dose will alert at its time even if the app is closed. If you change medications later, export again (and delete the old events from Calendar).')}</p></div>
+  <div class="sec">${tr('💾 البيانات','💾 Data')}</div>
+  <div class="list">
+    <div class="li"><div class="t">${tr('نسخة احتياطية','Backup')}<small>${tr('احفظ كل بياناتك في ملف','Save all your data to a file')}</small></div><button class="btn sm ghost" data-act="backup">${tr('تصدير','Export')}</button></div>
+    <div class="li"><div class="t">${tr('استرجاع نسخة','Restore backup')}<small>${tr('من ملف نسخة احتياطية','From a backup file')}</small></div><button class="btn sm ghost" data-act="restore">${tr('استيراد','Import')}</button></div>
+    <div class="li"><div class="t">${tr('بيانات تجريبية','Sample data')}<small>${tr('لتجربة التطبيق','To try out the app')}</small></div><button class="btn sm ghost" data-act="demo">${tr('إضافة','Add')}</button></div>
+    <div class="li"><div class="t" style="color:var(--bad)">${tr('مسح كل البيانات','Erase all data')}</div><button class="btn sm danger" data-act="wipe">${tr('مسح','Erase')}</button></div>
+  </div>
+  <p class="cap">${tr('كل البيانات محفوظة على جهازك فقط ولا تُرسل لأي مكان. التطبيق مجرد أداة تذكير ولا يغني عن استشارة الطبيب أو الصيدلي.','All data is stored only on your device and is never sent anywhere. This app is just a reminder tool and is no substitute for advice from your doctor or pharmacist.')}</p>`;
+}
+
+/* ---------- render ---------- */
+function renderTabs(){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===UI.tab));
+  const today=ymd(new Date());
+  $('#dot').hidden=!dosesFor(today).some(o=>status(o)==='due');
+}
+function applyLang(){
+  const h=document.documentElement;h.lang=LG();h.dir=LG()==='en'?'ltr':'rtl';
+  document.title=tr('دواء العيلة','Family Meds');
+  document.querySelectorAll('.tl').forEach(e=>{e.textContent=e.dataset[LG()]});
+}
+function render(){
+  if(UI.f!=='all'&&!S.profiles.find(p=>p.id===UI.f))UI.f='all';
+  const v={today:viewToday,history:viewHistory,meds:viewMeds,settings:viewSettings}[UI.tab];
+  $('#view').innerHTML=v();renderTabs();
+}
+
+/* ---------- alerts / scheduler ---------- */
+let ac=null;
+function unlock(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}}
+['touchstart','click'].forEach(ev=>document.addEventListener(ev,unlock,{passive:true}));
+function beep(){
+  if(S.settings.vibrate&&navigator.vibrate)try{navigator.vibrate([250,120,250,120,250])}catch(e){}
+  if(!S.settings.sound||!ac)return;
+  try{[0,.28,.56].forEach((t,i)=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type='sine';o.frequency.value=i===2?1175:880;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.25,n+.03);g.gain.exponentialRampToValueAtTime(.0001,n+.24);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+.26)})}catch(e){}
+}
+async function sysNotify(title,body){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  const opts={body,tag:'meds',renotify:true,icon:'icon-192.png',badge:'icon-192.png',lang:'ar',dir:'rtl'};
+  try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg){await reg.showNotification(title,opts);return}}catch(e){}
+  try{new Notification(title,opts)}catch(e){}
+}
+let alertKeys=[];
+function showAlert(keys){alertKeys=[...new Set([...alertKeys,...keys])];renderAlert()}
+function closeAlert(){if(!alertEl)return;const w=alertEl;alertEl=null;w.classList.remove('in');setTimeout(()=>w.remove(),200)}
+function renderAlert(){
+  const today=ymd(new Date()),map=new Map(dosesFor(today).map(o=>[o.key,o]));
+  const items=alertKeys.map(k=>map.get(k)).filter(o=>o&&!o.rec&&!(S.snooze[o.key]&&S.snooze[o.key]>Date.now()));
+  alertKeys=items.map(o=>o.key);
+  if(!items.length){closeAlert();return}
+  const keys=items.map(o=>o.key).join(',');
+  const html=`<div class="bell">🔔</div><h2 style="text-align:center">${tr('حان موعد الدواء','Time for your medication')}</h2><p style="text-align:center;margin:0;color:var(--mute);font-weight:700">${fmtTime(items[0].t)}</p><div class="alertbox">${items.map(doseRow).join('')}</div>${items.length>1?`<div class="stack"><button class="btn ok" data-act="takeAll" data-keys="${keys}">${ic.check} ${tr('أخدت الكل','Took all')}</button><button class="btn ghost" data-act="snoozeAll" data-keys="${keys}">${tr('أجّل الكل','Snooze all')} ${fmtNum(S.settings.snooze)} ${tr('دقايق','min')}</button></div>`:''}<button class="btn ghost" style="margin-top:10px" data-act="closeAlert">${tr('لاحقًا','Later')}</button>`;
+  if(!alertEl)alertEl=mk('alert',html,true);else alertEl.querySelector('.sheet').innerHTML=`<div class="grab"></div>${html}`;
+}
+function prune(){
+  const lim=addDays(ymd(new Date()),-2);
+  for(const k of Object.keys(S.fired))if(k.split('|')[1]<lim)delete S.fired[k];
+  for(const k of Object.keys(S.snooze))if(k.split('|')[1]<lim)delete S.snooze[k];
+}
+function tick(){
+  const now=new Date(),today=ymd(now),nt=hmOf(now),ts=Date.now(),trig=[];
+  for(const o of dosesFor(today)){
+    if(o.rec||o.t>nt)continue;
+    const sn=S.snooze[o.key],f=S.fired[o.key];
+    if(sn){if(sn>ts)continue;delete S.snooze[o.key];S.fired[o.key]={n:(f?f.n:0)+1,last:ts};trig.push(o);continue}
+    if(!f){if(lateMin(o)>180){S.fired[o.key]={n:9,last:ts};continue}S.fired[o.key]={n:1,last:ts};trig.push(o)}
+    else if(S.settings.nag&&f.n<4&&ts-f.last>=15*60000){S.fired[o.key]={n:f.n+1,last:ts};trig.push(o)}
+  }
+  if(trig.length){
+    save();beep();
+    if(document.hidden)sysNotify(`💊 ${tr('حان موعد الدواء','Time for your medication')} • ${fmtTime(trig[0].t)}`,trig.map(o=>`${o.p.name}: ${o.m.name}${o.m.dose?' — '+o.m.dose:''}`).join('\n'));
+    showAlert(trig.map(o=>o.key));
+    render();
+  }else renderTabs();
+}
+
+/* ---------- actions ---------- */
+function after(){save();render();renderAlert()}
+const A={
+  tab(d){UI.tab=d.tab;render();window.scrollTo(0,0)},
+  filter(d){UI.f=d.id;render()},
+  hday(d){UI.hday=d.date;render()},
+  take(d){setRec(d.key,'taken');after();toast(tr('تمام ✓ اتسجّلت','Done ✓ logged'))},
+  skip(d){setRec(d.key,'skipped');after()},
+  undo(d){clearRec(d.key);after()},
+  snooze(d){S.snooze[d.key]=Date.now()+S.settings.snooze*60000;after();toast(tr(`هفكّرك بعد ${fmtNum(S.settings.snooze)} دقايق ⏰`,`I'll remind you in ${fmtNum(S.settings.snooze)} min ⏰`))},
+  takeAll(d){d.keys.split(',').forEach(k=>setRec(k,'taken'));after();toast(tr('تمام ✓ اتسجّلوا كلهم','Done ✓ all logged'))},
+  snoozeAll(d){d.keys.split(',').forEach(k=>{S.snooze[k]=Date.now()+S.settings.snooze*60000});after();toast(tr(`هفكّرك بعد ${fmtNum(S.settings.snooze)} دقايق ⏰`,`I'll remind you in ${fmtNum(S.settings.snooze)} min ⏰`))},
+  closeAlert(){closeAlert()},
+  prn(d){
+    const m=S.meds.find(x=>x.id===d.id);if(!m)return;const last=lastPrn(m.id);
+    if(last&&m.minHours){const nx=last.at+m.minHours*3600000;if(Date.now()<nx){ask(tr(`لسه ما عدّاش الفاصل (${fmtNum(m.minHours)} ساعات).\nتقدر تاخده بعد ${fmtTime(hmOf(new Date(nx)))}.\nتسجّل الجرعة برضه؟`,`The minimum gap (${fmtNum(m.minHours)} h) hasn't passed yet.\nYou can take it after ${fmtTime(hmOf(new Date(nx)))}.\nLog the dose anyway?`),tr('سجّل برضه','Log anyway'),()=>A.prnDo({id:m.id}),false);return}}
+    A.prnDo({id:m.id});
+  },
+  prnDo(d){
+    const m=S.meds.find(x=>x.id===d.id);if(!m)return;
+    S.prn.push({mid:m.id,at:Date.now()});adj(m.id,-1);save();render();toast(tr('اتسجّلت الجرعة ✓','Dose logged ✓'));
+  },
+  undoPrn(d){const l=lastPrn(d.id);if(!l)return;S.prn=S.prn.filter(x=>x!==l);adj(d.id,1);save();render()},
+  dismissTip(){S.settings.tipOff=true;save();render()},
+  notif(){
+    if(!('Notification' in window)){ask(isIOS()?tr('على الآيفون لازم تثبّت التطبيق الأول:\nزر المشاركة ← إضافة إلى الشاشة الرئيسية، وبعدين افتحه من الأيقونة.','On iPhone you need to install the app first:\nShare → Add to Home Screen, then open it from the icon.'):tr('المتصفح ده مش بيدعم الإشعارات.','This browser does not support notifications.'),tr('تمام','OK'),()=>{},false);return}
+    Notification.requestPermission().then(r=>{if(r==='denied'){S.settings.notifOff=true;save()}render();if(r==='granted')sysNotify(tr('💊 دواء العيلة','💊 Family Meds'),tr('التنبيهات اتفعّلت بنجاح ✓','Notifications enabled ✓'))});
+  },
+  testNotify(){
+    if(!('Notification' in window)||Notification.permission!=='granted'){toast(tr('فعّل التنبيهات الأول','Enable notifications first'));return}
+    toast(tr('هيوصلك إشعار بعد ٥ ثواني','A notification will arrive in 5 seconds'));setTimeout(()=>sysNotify(tr('💊 تجربة إشعار','💊 Test notification'),tr('لو شايف الرسالة دي يبقى التنبيهات شغّالة ✓','If you can see this, notifications work ✓')),5000);
+  },
+  addProfile(){profileForm()},editProfile(d){profileForm(d.id)},
+  addMed(){medForm()},editMed(d){medForm(d.id)},
+  saveProfile(d){
+    const w=sheetEl,name=$('#pn',w).value.trim();if(!name){toast(tr('اكتب الاسم','Enter a name'));return}
+    const emoji=$('#pe .sel',w).dataset.v,color=$('#pc .sel',w).dataset.v;
+    if(d.id){const p=S.profiles.find(x=>x.id===d.id);Object.assign(p,{name,emoji,color})}else{const p={id:uid(),name,emoji,color};S.profiles.push(p)}
+    save();closeSheet();render();toast(tr('اتحفظ ✓','Saved ✓'));
+  },
+  delProfile(d){
+    const p=S.profiles.find(x=>x.id===d.id);if(!p)return;
+    ask(tr(`حذف "${p.name}" وكل أدويته وسجله؟`,`Delete "${p.name}" with all their medications and history?`),tr('حذف','Delete'),()=>A.delProfileDo(d));
+  },
+  delProfileDo(d){
+    const ids=S.meds.filter(m=>m.pid===d.id).map(m=>m.id);
+    S.meds=S.meds.filter(m=>m.pid!==d.id);S.profiles=S.profiles.filter(x=>x.id!==d.id);
+    for(const k of Object.keys(S.logs))if(ids.includes(k.split('|')[0]))delete S.logs[k];
+    S.prn=S.prn.filter(x=>!ids.includes(x.mid));save();closeSheet();render();
+  },
+  saveMed(d){
+    const w=sheetEl,prn=w.dataset.ty==='prn'||$('.sheet',w).dataset.ty==='prn';
+    const name=$('#mn',w).value.trim();if(!name){toast(tr('اكتب اسم الدواء','Enter the medication name'));return}
+    const m=d.id?S.meds.find(x=>x.id===d.id):{id:uid()};
+    m.pid=$('#mp',w).value;m.name=name;m.dose=$('#md',w).value.trim();m.note=$('#mnote',w).value.trim();m.prn=prn;
+    const st=toEn($('#mst',w).value);m.stock=st===''||isNaN(+st)?null:Math.max(0,Math.round(+st));
+    m.start=$('#mstart',w).value||ymd(new Date());
+    if(prn){const h=parseFloat(toEn($('#mmin',w).value));m.minHours=h>0?h:0;m.times=[];m.days=[];m.dur=0;m.end=''}
+    else{
+      const times=[...new Set([...w.querySelectorAll('#times input')].map(i=>i.value).filter(Boolean))].sort();
+      if(!times.length){toast(tr('ضيف ميعاد واحد على الأقل','Add at least one time'));return}
+      m.times=times;
+      m.days=[...w.querySelectorAll('.dchips .on')].map(b=>+b.dataset.d);if(!m.days.length){toast(tr('اختار يوم واحد على الأقل','Pick at least one day'));return}
+      const dur=parseInt(toEn($('#mdur',w).value),10);m.dur=dur>0?dur:0;m.end=m.dur?addDays(m.start,m.dur-1):'';m.minHours=0;
+    }
+    if(!d.id)S.meds.push(m);
+    save();closeSheet();render();toast(tr('اتحفظ ✓','Saved ✓'));
+  },
+  delMed(d){
+    const m=S.meds.find(x=>x.id===d.id);if(!m)return;
+    ask(tr(`حذف "${m.name}" وسجله؟`,`Delete "${m.name}" and its history?`),tr('حذف','Delete'),()=>A.delMedDo(d));
+  },
+  delMedDo(d){
+    S.meds=S.meds.filter(x=>x.id!==d.id);for(const k of Object.keys(S.logs))if(k.split('|')[0]===d.id)delete S.logs[k];
+    S.prn=S.prn.filter(x=>x.mid!==d.id);save();closeSheet();render();
+  },
+  ics(){
+    const pid=($('#icsp')||{}).value||'all',r=buildIcs(pid);
+    if(!r.count){toast(tr('مفيش أدوية منتظمة تتصدّر','No scheduled medications to export'));return}
+    download('dawaa-eela.ics',r.text,'text/calendar');toast(tr(`اتجهّز ${fmtNum(r.count)} تنبيه`,`${fmtNum(r.count)} reminders ready`));
+  },
+  backup(){download(`dawaa-backup-${ymd(new Date())}.json`,JSON.stringify(S),'application/json')},
+  restore(){$('#imp').click()},
+  demo(){seedDemo();render();toast(tr('اتضافت بيانات تجريبية','Sample data added'))},
+  wipe(){ask(tr('مسح كل البيانات نهائيًا؟\nمش هتقدر ترجعها.','Erase all data permanently?\nThis cannot be undone.'),tr('امسح كل حاجة','Erase everything'),()=>{S=blank();save();UI.f='all';render()})},
+  askOk(){const cb=askCb;askCb=null;closeAsk();if(cb)cb()},
+  askNo(){askCb=null;closeAsk()}
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=A[el.dataset.act];if(f){e.preventDefault();f(el.dataset,el)}});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset&&el.dataset.set){const k=el.dataset.set;S.settings[k]=el.type==='checkbox'?el.checked:(isNaN(+el.value)?el.value:+el.value);save();if(k==='lang'){applyLang();render()}}
+});
+$('#imp').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const o=JSON.parse(r.result);if(!Array.isArray(o.profiles)||!Array.isArray(o.meds))throw 0;ask(tr('هيتم استبدال بياناتك الحالية بالنسخة دي. متابعة؟','Your current data will be replaced by this backup. Continue?'),tr('استرجاع','Restore'),()=>{S=Object.assign(blank(),o);S.settings=Object.assign(blank().settings,o.settings||{});save();render();toast(tr('اتسترجعت البيانات ✓','Data restored ✓'))},false)}catch(x){toast(tr('الملف مش نسخة احتياطية صالحة','Not a valid backup file'))}};
+  r.readAsText(f);e.target.value='';
+});
+
+/* ---------- forms ---------- */
+function profileForm(id){
+  const p=S.profiles.find(x=>x.id===id)||{emoji:EMOJIS[S.profiles.length%EMOJIS.length],color:COLORS[S.profiles.length%COLORS.length],name:''};
+  const w=openSheet(`<h2>${id?tr('تعديل الشخص','Edit person'):tr('شخص جديد','New person')}</h2>
+  <label class="fld">${tr('الاسم','Name')}<input id="pn" value="${esc(p.name)}" placeholder="${tr('مثلًا: يوسف','e.g. Yusuf')}" autocomplete="off"></label>
+  <div class="fld">${tr('الصورة','Avatar')}<div class="pick" id="pe">${EMOJIS.map(e=>`<button type="button" class="pk ${e===p.emoji?'sel':''}" data-v="${e}">${e}</button>`).join('')}</div></div>
+  <div class="fld">${tr('اللون','Color')}<div class="pick" id="pc">${COLORS.map(c=>`<button type="button" class="pk col ${c===p.color?'sel':''}" data-v="${c}" style="background:${c}"></button>`).join('')}</div></div>
+  <div class="row"><button class="btn" data-act="saveProfile" data-id="${id||''}">${tr('حفظ','Save')}</button>${id?`<button class="btn danger" data-act="delProfile" data-id="${id}">${tr('حذف','Delete')}</button>`:''}</div>`);
+  w.querySelectorAll('.pick').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.pk');if(!b)return;g.querySelectorAll('.pk').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')}));
+  if(!id)setTimeout(()=>{try{$('#pn',w).focus()}catch(e){}},300);
+}
+function timeRow(v){return `<div class="trow"><input type="time" value="${v}"><button type="button" class="ib" data-rm aria-label="${tr('حذف','Delete')}">${ic.x}</button></div>`}
+function medForm(id){
+  if(!S.profiles.length){toast(tr('ضيف شخص الأول','Add a person first'));profileForm();return}
+  const m=S.meds.find(x=>x.id===id)||{pid:UI.f!=='all'?UI.f:S.profiles[0].id,name:'',dose:'',prn:false,times:['08:00'],days:[0,1,2,3,4,5,6],dur:0,start:ymd(new Date()),stock:null,minHours:6,note:''};
+  const days=m.days&&m.days.length?m.days:[0,1,2,3,4,5,6];
+  const w=openSheet(`<h2>${id?tr('تعديل الدواء','Edit medication'):tr('دواء جديد','New medication')}</h2>
+  <label class="fld">${tr('لمين؟','For whom?')}<select id="mp">${S.profiles.map(p=>`<option value="${p.id}" ${p.id===m.pid?'selected':''}>${pickEmoji(p)} ${esc(p.name)}</option>`).join('')}</select></label>
+  <label class="fld">${tr('اسم الدواء','Medication name')}<input id="mn" value="${esc(m.name)}" placeholder="${tr('مثلًا: أوجمنتين','e.g. Augmentin')}" autocomplete="off"></label>
+  <label class="fld">${tr('الجرعة','Dose')}<input id="md" value="${esc(m.dose)}" placeholder="${tr('مثلًا: حبة / ٥ مل / نص قرص','e.g. 1 pill / 5 ml / half tablet')}" autocomplete="off"></label>
+  <div class="seg"><button type="button" data-ty="reg">${tr('مواعيد منتظمة','Scheduled')}</button><button type="button" data-ty="prn">${tr('عند اللزوم','As needed')}</button></div>
+  <div class="fld regonly"><span>${tr('كام مرة في اليوم؟','Times per day')}</span>
+    <div class="presets"><button type="button" data-pre="08:00">${tr('مرة','Once')}</button><button type="button" data-pre="08:00,20:00">${tr('مرتين','Twice')}</button><button type="button" data-pre="08:00,14:00,20:00">${tr('٣ مرات','3 times')}</button><button type="button" data-pre="06:00,12:00,18:00,23:00">${tr('٤ مرات','4 times')}</button></div>
+    <div id="times">${m.times.map(timeRow).join('')}</div>
+    <button type="button" class="btn ghost sm" style="margin-top:10px" id="addt">${tr('+ إضافة ميعاد','+ Add time')}</button></div>
+  <div class="fld regonly"><span>${tr('الأيام','Days')}</span><div class="dchips">${dayNames().map((d,i)=>`<button type="button" data-d="${i}" class="${days.includes(i)?'on':''}">${d}</button>`).join('')}</div></div>
+  <label class="fld regonly">${tr('مدة العلاج بالأيام (سيبها فاضية لو مستمر)','Course length in days (leave empty if ongoing)')}<input id="mdur" inputmode="numeric" value="${m.dur?String(m.dur):''}" placeholder="${tr('مثلًا: ٧','e.g. 7')}"></label>
+  <label class="fld prnonly">${tr('أقل فاصل بين الجرعات بالساعات','Minimum hours between doses')}<input id="mmin" inputmode="decimal" value="${m.minHours?String(m.minHours):''}" placeholder="${tr('مثلًا: ٦','e.g. 6')}"></label>
+  <label class="fld">${tr('يبدأ من','Starts on')}<input id="mstart" type="date" value="${m.start}"></label>
+  <label class="fld">${tr('الكمية المتبقية (عدد الجرعات) — اختياري','Remaining doses — optional')}<input id="mst" inputmode="numeric" value="${m.stock!=null?String(m.stock):''}" placeholder="${tr('هنبّهك قبل ما تخلص','We will warn you before it runs out')}"></label>
+  <label class="fld">${tr('ملاحظات — اختياري','Notes — optional')}<input id="mnote" value="${esc(m.note||'')}" placeholder="${tr('مثلًا: بعد الأكل','e.g. after meals')}" autocomplete="off"></label>
+  <div class="row"><button class="btn" data-act="saveMed" data-id="${id||''}">${tr('حفظ','Save')}</button>${id?`<button class="btn danger" data-act="delMed" data-id="${id}">${tr('حذف','Delete')}</button>`:''}</div>`);
+  const sh=$('.sheet',w);
+  const setTy=t=>{sh.dataset.ty=t;w.dataset.ty=t;w.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.ty===t))};
+  setTy(m.prn?'prn':'reg');
+  w.addEventListener('click',e=>{
+    const t=e.target.closest('.seg button');if(t){setTy(t.dataset.ty);return}
+    const pre=e.target.closest('[data-pre]');if(pre){$('#times',w).innerHTML=pre.dataset.pre.split(',').map(timeRow).join('');return}
+    if(e.target.closest('#addt')){$('#times',w).insertAdjacentHTML('beforeend',timeRow('12:00'));return}
+    const rm=e.target.closest('[data-rm]');if(rm){const rows=w.querySelectorAll('.trow');if(rows.length>1)rm.closest('.trow').remove();return}
+    const dc=e.target.closest('.dchips button');if(dc)dc.classList.toggle('on');
+  });
+}
+
+/* ---------- calendar export ---------- */
+const icsEsc=s=>String(s).replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n');
+const icsDT=(d,t)=>d.replace(/-/g,'')+'T'+t.replace(':','')+'00';
+function buildIcs(pid){
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DawaaEela//AR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+tr('مواعيد الدواء','Medication times')];
+  const today=ymd(new Date()),stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';let count=0;
+  for(const m of S.meds){
+    if(m.prn||(pid!=='all'&&m.pid!==pid))continue;
+    const p=S.profiles.find(x=>x.id===m.pid);if(!p||(m.end&&m.end<today))continue;
+    const days=m.days&&m.days.length?m.days:[0,1,2,3,4,5,6];
+    let start=m.start>today?m.start:today,g=0;
+    while(!days.includes(parseYmd(start).getDay())&&g++<8)start=addDays(start,1);
+    if(m.end&&start>m.end)continue;
+    for(const t of m.times){
+      let rr=days.length===7?'RRULE:FREQ=DAILY':'RRULE:FREQ=WEEKLY;BYDAY='+days.map(d=>BYDAY[d]).join(',');
+      if(m.end)rr+=';UNTIL='+icsDT(m.end,'23:59');
+      const txt=`💊 ${p.name} — ${m.name}${m.dose?' ('+m.dose+')':''}`;
+      L.push('BEGIN:VEVENT',`UID:${m.id}-${t.replace(':','')}@dawaa-eela`,`DTSTAMP:${stamp}`,`DTSTART:${icsDT(start,t)}`,'DURATION:PT10M',rr,`SUMMARY:${icsEsc(txt)}`,`DESCRIPTION:${icsEsc(m.note||tr('ميعاد الدواء','Medication time'))}`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${icsEsc(txt)}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT');count++;
+    }
+  }
+  L.push('END:VCALENDAR');return {text:L.join('\r\n'),count};
+}
+function download(name,text,type){
+  const b=new Blob([text],{type:type+';charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+}
+
+/* ---------- demo data ---------- */
+function seedDemo(){
+  const today=ymd(new Date());
+  const en=LG()==='en';
+  const me={id:uid(),name:en?'Me':'أنا',emoji:'🧑',color:COLORS[0]},yo={id:uid(),name:en?'Yusuf':'يوسف',emoji:'👦',color:COLORS[2]},ley={id:uid(),name:en?'Layla':'ليلى',emoji:'👧',color:COLORS[1]};
+  S.profiles.push(me,yo,ley);
+  const mk2=(o)=>{const m=Object.assign({id:uid(),dose:'',note:'',prn:false,times:[],days:[0,1,2,3,4,5,6],dur:0,start:addDays(today,-6),end:'',stock:null,minHours:0},o);S.meds.push(m);return m};
+  const a=mk2({pid:me.id,name:en?'Vitamin D':'فيتامين د',dose:en?'1 pill':'حبة',times:['08:00']});
+  const b=mk2({pid:me.id,name:en?'Metformin':'ميتفورمين',dose:en?'500 mg':'٥٠٠ ملجم',times:['08:00','20:00'],note:en?'after meals':'بعد الأكل',stock:5});
+  const c=mk2({pid:yo.id,name:en?'Augmentin':'أوجمنتين',dose:en?'5 ml':'٥ مل',times:['08:00','20:00'],dur:7});
+  c.end=addDays(c.start,6);
+  const d=mk2({pid:ley.id,name:en?'Vitamin D':'فيتامين د',dose:en?'3 drops':'٣ نقط',times:['08:00']});
+  mk2({pid:yo.id,name:en?'Panadol syrup':'بنادول شراب',dose:en?'5 ml':'٥ مل',prn:true,minHours:6,start:addDays(today,-6)});
+  // some history for the past days
+  for(let i=1;i<=5;i++){
+    const day=addDays(today,-i);
+    for(const m of [a,b,c,d])for(const t of m.times){
+      if(day<m.start||(m.end&&day>m.end))continue;
+      const miss=(i===2&&m===b&&t==='20:00')||(i===4&&m===d);
+      if(miss)continue;
+      const [h,mi]=t.split(':').map(Number),dt=parseYmd(day);dt.setHours(h,mi+4);
+      S.logs[`${m.id}|${day}|${t}`]={s:'taken',at:dt.getTime()};
+    }
+  }
+}
+
+/* ---------- init ---------- */
+function init(){
+  prune();save();applyLang();render();tick();
+  setInterval(tick,15000);
+  setInterval(()=>{if(!document.hidden&&!sheetEl)render()},60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();if(!sheetEl)render()}});
+  window.addEventListener('focus',()=>tick());
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+init();
+})();
+</script>
+</body>
+</html>
